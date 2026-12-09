@@ -6,6 +6,11 @@ Required:
     - namespace_id
     - schema_compatibility
     - schema_type
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -13,6 +18,11 @@ EOT
     namespace_id         = string
     schema_compatibility = string
     schema_type          = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
